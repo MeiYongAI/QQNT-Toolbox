@@ -4417,8 +4417,12 @@ body.qqnt-toolbox-remove-vip-color .aio .chat-header .panel-header__title .chat-
         ]);
 
         const controlWidth = document.querySelector('.window-control-area')?.offsetWidth;
-        if (controlWidth) {
-            document.querySelector('.topbar.container-topbar .topbar-content')?.style.setProperty('padding-right', `${controlWidth - 10}px`);
+        const topbarContent = document.querySelector('.topbar.container-topbar .topbar-content');
+        // Efficiency view uses a short title-bar; classic view is a tall profile card and must not be padded.
+        if (controlWidth && topbarContent && topbarContent.offsetHeight <= 64) {
+            topbarContent.style.setProperty('padding-right', `${controlWidth - 10}px`);
+        } else if (topbarContent) {
+            topbarContent.style.removeProperty('padding-right');
         }
         syncUnreadCountObserver();
         syncActiveQrViewerButton();
